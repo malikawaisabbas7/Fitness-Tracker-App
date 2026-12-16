@@ -1,346 +1,382 @@
-# 🏃 FitTrack Pro
+# FitTrack Pro — Fitness Tracker Android App
 
-![Android](https://img.shields.io/badge/Platform-Android-green?style=for-the-badge&logo=android)
-![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple?style=for-the-badge&logo=kotlin)
-![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-blue?style=for-the-badge)
-![Firebase](https://img.shields.io/badge/Backend-Firebase-orange?style=for-the-badge&logo=firebase)
-![Material3](https://img.shields.io/badge/Design-Material%203-lightblue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+A Kotlin-based Android fitness tracker that helps users log workouts, monitor daily activity, track water intake, calculate BMI, and review fitness progress through an interactive dashboard.
 
-> **A professional production-quality Android Fitness Tracker App**
-> Built with Jetpack Compose, Material Design 3, Firebase & Room Database
+Built with **Kotlin, Jetpack Compose, Material 3, MVVM, Room Database, and Firebase**.
 
----
-
-## 📱 App Preview
-
-| Splash Screen | Dashboard | Activity Log | Progress |
-|:---:|:---:|:---:|:---:|
-| *(Add Screenshot)* | *(Add Screenshot)* | *(Add Screenshot)* | *(Add Screenshot)* |
-
-| Login | Register | BMI Calculator | Profile |
-|:---:|:---:|:---:|:---:|
-| *(Add Screenshot)* | *(Add Screenshot)* | *(Add Screenshot)* | *(Add Screenshot)* |
-
-> 📸 To add screenshots: Run the app on emulator → Press `Ctrl+S` in Android Studio → Upload images to `/screenshots` folder in your repo and replace the placeholders above.
+![Android](https://img.shields.io/badge/Platform-Android-green)
+![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple)
+![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-blue)
+![Material 3](https://img.shields.io/badge/Design-Material%203-blueviolet)
+![Firebase](https://img.shields.io/badge/Backend-Firebase-orange)
+![Architecture](https://img.shields.io/badge/Architecture-MVVM-red)
+![Min SDK](https://img.shields.io/badge/Min%20SDK-26-brightgreen)
 
 ---
 
-## ✨ Features
+## 🎥 App Demo
+
+<p align="center">
+  <img src="docs/demo.gif" width="300" alt="FitTrack Pro app demonstration">
+</p>
+
+---
+
+## 📸 App Screenshots
+
+### Authentication & Dashboard
+
+| Splash Screen | Login | Dashboard |
+|---|---|---|
+| <img src="docs/screenshots/splash.png" width="200" alt="Splash screen"> | <img src="docs/screenshots/login.png" width="200" alt="Login screen"> | <img src="docs/screenshots/dashboard.png" width="200" alt="Dashboard"> |
+
+### Workout & Progress
+
+| Activity Log | Activity History | Progress Analytics |
+|---|---|---|
+| <img src="docs/screenshots/activity-log.png" width="200" alt="Activity logging"> | <img src="docs/screenshots/activity-history.png" width="200" alt="Activity history"> | <img src="docs/screenshots/progress.png" width="200" alt="Progress analytics"> |
+
+### Fitness & Personalization
+
+| Water Tracker | BMI Calculator | Profile |
+|---|---|---|
+| <img src="docs/screenshots/water-tracker.png" width="200" alt="Water tracker"> | <img src="docs/screenshots/bmi-calculator.png" width="200" alt="BMI calculator"> | <img src="docs/screenshots/profile.png" width="200" alt="User profile"> |
+
+### Settings & Achievements
+
+| Achievements | Settings | Edit Profile |
+|---|---|---|
+| <img src="docs/screenshots/achievements.png" width="200" alt="Achievements"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings"> | <img src="docs/screenshots/edit-profile.png" width="200" alt="Edit profile"> |
+
+---
+
+## 💡 About the Project
+
+FitTrack Pro brings everyday fitness activities into one Android application. Users can record workouts, monitor water consumption, review activity statistics, manage personal fitness information, and track progress through a personalized dashboard.
+
+The application combines local data persistence using Room with Firebase services for authentication and selected cloud data synchronization.
+
+### 🎯 Problem It Solves
+
+Maintaining a consistent fitness routine requires users to record activities and monitor their progress.
+
+FitTrack Pro provides a centralized experience for managing workout records, hydration, fitness statistics, and personal goals.
+
+---
+
+## ✨ Key Features
 
 ### 🔐 Authentication
-- Email & Password Login
-- New User Registration with name, email, password
-- Forgot Password via email reset link
-- Form validation with error messages
-- Beautiful gradient login & register screens
+- Email and password registration.
+- User login and logout.
+- Forgot password through email reset.
+- Input validation and error messages.
+- Personalized account information.
 
-### 🏠 Dashboard (Home)
-- Personalized greeting — Good Morning / Afternoon / Evening
-- Displays logged-in user's real name
-- Large animated circular step progress ring
-- 4 gradient metric cards — Steps, Calories, Workout Time, Water
-- Recent activities list for today
-- Daily motivational quote (random)
-- FAB button to quickly log a new activity
+### 🏠 Fitness Dashboard
+- Personalized greeting.
+- Animated circular step progress indicator.
+- Fitness metric cards for steps, calories, workout time, and water.
+- Recent activity summary.
+- Daily motivational quote.
+- Quick access to activity logging.
 
-### 🏋️ Activity Logging
-- 8 Exercise types — Walking, Running, Cycling, Gym, Yoga, Swimming, HIIT, Strength Training
-- Log: workout name, type, duration, calories burned, distance, notes, date, time
-- Swipe left on any workout to delete it
-- Search bar to filter all workouts instantly
+### 🏋️ Workout & Activity Management
+- Support for eight exercise categories:
+  - Walking
+  - Running
+  - Cycling
+  - Gym
+  - Yoga
+  - Swimming
+  - HIIT
+  - Strength Training
+- Record workout name, type, duration, calories, distance, notes, date, and time.
+- Search and filter workout records.
+- Swipe to delete activities.
 
 ### 📊 Progress Analytics
-- All-time stats — Total Workouts, Total Calories, Longest Session, Average Time
-- Weekly steps bar chart (last 7 days)
-- Weekly calorie progress with goal indicator
-- Achievements section shortcut
+- Total workout count.
+- Total calories.
+- Longest workout session.
+- Average workout duration.
+- Weekly steps chart.
+- Weekly calorie progress.
+- Shortcut to achievements.
 
 ### 🏅 Achievements
-- 8 Badges to unlock:
-    - 💪 First Workout
-    - 🔥 7 Day Streak
-    - 🏅 10 Workouts
-    - 💯 100 Workouts
-    - 🚶 50,000 Steps
-    - 🎯 Goal Achiever
-    - 💧 Hydration Hero
-    - ⚡ HIIT Master
-- Locked badges shown grayed out
-- Unlocked badges shown with green highlight
+- Eight achievement categories.
+- First Workout.
+- 7 Day Streak.
+- 10 Workouts.
+- 100 Workouts.
+- 50,000 Steps.
+- Goal Achiever.
+- Hydration Hero.
+- HIIT Master.
+- Visual distinction between locked and unlocked achievements.
 
 ### 💧 Water Tracker
-- Track glasses of water throughout the day
-- Animated circular progress ring
-- Add glass / Remove glass buttons
-- Goal completion celebration message
-- Visual glass-by-glass indicator
+- Record daily water intake.
+- Add and remove water glasses.
+- Animated progress indicator.
+- Daily goal completion feedback.
+- Visual glass-by-glass progress.
 
 ### ⚖️ BMI Calculator
-- Enter height (cm) and weight (kg)
-- Instant BMI result with one decimal
-- Color-coded category card:
-    - 🔵 Underweight — BMI < 18.5
-    - 🟢 Normal — BMI 18.5 to 24.9
-    - 🟠 Overweight — BMI 25.0 to 29.9
-    - 🔴 Obese — BMI > 30.0
-- Full BMI scale reference table
+- Enter height and weight.
+- Calculate BMI instantly.
+- Display BMI results with one decimal place.
+- Color-coded BMI categories.
+- BMI reference scale.
 
-### 👤 Profile
-- Displays user avatar, name, email
-- Total workouts and calories stats
-- Quick links: BMI Calculator, Settings, Help, Privacy, About
-- One-tap Logout
+*BMI is a general screening calculation, not a medical diagnosis.*
 
-### ✏️ Edit Profile
-- Edit full name, height, weight, age, gender
-- Select fitness goal from list
-- Save changes button
-
-### ⚙️ Settings
-- Dark Mode toggle (saves preference)
-- Workout Reminders toggle
-- Water Reminder toggle
-- Metric / Imperial units toggle
-- Logout option
-
----
-
-## 🎨 Design Highlights
-
-| Element | Value |
-|---------|-------|
-| **Primary Color** | Deep Blue `#2563EB` |
-| **Secondary Color** | Emerald Green `#22C55E` |
-| **Accent Color** | Orange `#F97316` |
-| **Background (Light)** | `#F8FAFC` |
-| **Background (Dark)** | `#0F172A` |
-| **Card Style** | Rounded corners 20–24dp, soft elevation |
-| **Typography** | Poppins (Regular, Medium, SemiBold, Bold) |
-| **Animations** | Circular ring animation, fade + slide navigation, scale effects |
-| **Dark Mode** | Full dark mode support |
+### 👤 Profile & Settings
+- View user profile information.
+- Edit name, height, weight, age, and gender.
+- Select a fitness goal.
+- Dark mode preference.
+- Workout and water reminder preferences.
+- Metric and imperial unit preference.
+- Logout functionality.
 
 ---
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
-|------------|---------|
-| **Kotlin** | Primary programming language |
-| **Jetpack Compose** | Modern declarative UI framework |
-| **Material Design 3** | UI components, theming, color system |
-| **MVVM Architecture** | Clean separation of UI, logic, and data |
-| **Room Database** | Local offline data storage |
-| **Firebase Authentication** | User login, register, password reset |
-| **Firebase Firestore** | Cloud sync for workouts and stats |
-| **Navigation Compose** | Screen navigation with animated transitions |
-| **ViewModel + StateFlow** | Reactive state management |
-| **Kotlin Coroutines** | Async background operations |
-| **Coil** | Profile image loading |
-| **Lottie** | Animation support (placeholder ready) |
-| **DataStore** | Save dark mode and user preferences |
-
----
-
-## 📂 Project Structure
-
-```
-FitTrackPro/
-├── build.gradle.kts                        ← Root Gradle config
-├── settings.gradle.kts                     ← Repositories + module setup
-├── gradle.properties                       ← Build performance settings
-├── README.md                               ← This file
-└── app/
-    ├── build.gradle.kts                    ← All dependencies
-    ├── google-services.json                ← Firebase config (replace with yours)
-    ├── proguard-rules.pro                  ← Release build rules
-    └── src/main/
-        ├── AndroidManifest.xml             ← App permissions + activity
-        ├── res/
-        │   ├── values/
-        │   │   ├── strings.xml             ← App string resources
-        │   │   └── themes.xml              ← Base XML theme for Compose
-        │   └── font/
-        │       ├── poppins_regular.ttf     ← Download from Google Fonts
-        │       ├── poppins_medium.ttf
-        │       ├── poppins_semibold.ttf
-        │       └── poppins_bold.ttf
-        └── java/com/fittrack/pro/
-            ├── MainActivity.kt             ← App entry + bottom navigation
-            ├── data/
-            │   ├── database/
-            │   │   ├── entity/
-            │   │   │   └── Entities.kt     ← Room tables (Workout, Stats, Water, Achievement, Profile)
-            │   │   ├── dao/
-            │   │   │   └── Daos.kt         ← Database query functions
-            │   │   └── FitTrackDatabase.kt ← Room database singleton
-            │   └── repository/
-            │       └── Repositories.kt     ← Business logic + Firebase sync
-            ├── viewmodel/
-            │   └── ViewModels.kt           ← FitTrackViewModel + AuthViewModel
-            ├── ui/
-            │   ├── theme/
-            │   │   └── Theme.kt            ← Colors, typography, Material3 theme
-            │   ├── navigation/
-            │   │   └── Navigation.kt       ← NavHost + all route definitions
-            │   ├── components/
-            │   │   └── Components.kt       ← Reusable: cards, rings, buttons, headers
-            │   └── screens/
-            │       ├── splash/
-            │       │   └── SplashScreen.kt
-            │       ├── auth/
-            │       │   └── AuthScreens.kt  ← Login, Register, ForgotPassword
-            │       ├── dashboard/
-            │       │   └── DashboardScreen.kt
-            │       ├── activity/
-            │       │   └── ActivityScreens.kt ← List, Log, Search, Water Tracker
-            │       ├── progress/
-            │       │   └── ProgressScreens.kt ← Analytics, Achievements
-            │       └── profile/
-            │           └── ProfileScreens.kt  ← Profile, Edit, BMI, Settings
-            └── utils/
-                └── Utils.kt                ← DateUtils, CalorieEstimator, Constants
-```
-
----
-
-## 🚀 How to Run
-
-### Prerequisites
-- Android Studio **Hedgehog 2023.1.1** or newer
-- Kotlin **2.0.0**
-- Minimum Android **API 26** (Android 8.0)
-- A Firebase account (free)
-
----
-
-### Step 1 — Clone the Repository
-```bash
-git clone https://github.com/YOUR_USERNAME/FitTrackPro.git
-cd FitTrackPro
-```
-
----
-
-### Step 2 — Firebase Setup (Required)
-
-1. Go to **https://console.firebase.google.com**
-2. Click **"Create a project"** → Name it `FitTrack Pro` → Click **Continue**
-3. Click the **Android icon** to add an Android app
-4. Enter package name: `com.fittrack.pro` → Click **Register App**
-5. Download **`google-services.json`**
-6. Paste it into the `app/` folder — replacing the placeholder file
-7. In Firebase Console → **Build → Authentication → Get Started**
-    - Click **Email/Password** → Enable → Save ✅
-8. In Firebase Console → **Build → Firestore Database → Create Database**
-    - Select **Start in test mode** → Choose your region → Enable ✅
-
----
-
-### Step 3 — Add Poppins Font (Required)
-
-1. Go to **https://fonts.google.com/specimen/Poppins**
-2. Click **"Download family"** → Unzip the downloaded file
-3. In Android Studio → right-click `res/` → **New → Android Resource Directory** → type `font` → OK
-4. Copy these 4 files from the unzipped folder into `res/font/`:
-
-| Original File Name | Rename To |
 |---|---|
-| `Poppins-Regular.ttf` | `poppins_regular.ttf` |
-| `Poppins-Medium.ttf` | `poppins_medium.ttf` |
-| `Poppins-SemiBold.ttf` | `poppins_semibold.ttf` |
-| `Poppins-Bold.ttf` | `poppins_bold.ttf` |
-
-> ⚠️ File names must be **all lowercase with underscores** — no hyphens or capitals
+| Kotlin | Primary programming language |
+| Jetpack Compose | Declarative UI development |
+| Material Design 3 | UI components and theming |
+| MVVM | Presentation architecture |
+| ViewModel | UI state management |
+| StateFlow | Reactive state updates |
+| Kotlin Coroutines | Asynchronous operations |
+| Room Database | Local data persistence |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Cloud data synchronization |
+| Navigation Compose | Screen navigation |
+| Coil | Image loading |
+| DataStore | Persistent application preferences |
+| Lottie | Animation dependency |
 
 ---
 
-### Step 4 — Generate App Icons (Required)
+## 🏗️ Architecture
 
-1. In Android Studio, right-click `res/` folder
-2. Click **New → Image Asset**
-3. Leave all settings default → Click **Next → Finish**
+The application follows the MVVM architectural pattern to separate UI presentation, state management, and data operations.
 
----
+### Architecture Overview
 
-### Step 5 — Sync and Run
-
+```text
+                 UI Layer
+                    |
+                    v
+                ViewModel
+                    |
+             StateFlow / UI State
+                    |
+                    v
+                Repository
+                    |
+          ---------------------
+          |                   |
+          v                   v
+     Room Database       Firebase Services
+     (Local Storage)     (Cloud Services)
 ```
-File → Sync Project with Gradle Files
-Click ▶ Run  (or press Shift + F10)
+
+The repository layer coordinates data operations between the local database and Firebase services.
+
+### Project Structure
+
+```text
+FitTrackPro/
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+├── README.md
+└── app/
+    ├── build.gradle.kts
+    ├── src/main/
+    │   ├── AndroidManifest.xml
+    │   ├── res/
+    │   │   ├── values/
+    │   │   └── font/
+    │   └── java/com/fittrack/pro/
+    │       ├── MainActivity.kt
+    │       ├── data/
+    │       │   ├── database/
+    │       │   │   ├── entity/
+    │       │   │   ├── dao/
+    │       │   │   └── FitTrackDatabase.kt
+    │       │   └── repository/
+    │       │       └── Repositories.kt
+    │       ├── viewmodel/
+    │       │   └── ViewModels.kt
+    │       ├── ui/
+    │       │   ├── theme/
+    │       │   ├── navigation/
+    │       │   ├── components/
+    │       │   └── screens/
+    │       │       ├── splash/
+    │       │       ├── auth/
+    │       │       ├── dashboard/
+    │       │       ├── activity/
+    │       │       ├── progress/
+    │       │       └── profile/
+    │       └── utils/
+    │           └── Utils.kt
+```
+
+*This structure reflects the organization documented for the project; update it if the actual source tree differs.*
+
+---
+
+## 🧠 Technical Highlights
+
+### 1. MVVM Architecture
+Separates UI screens, ViewModels, and data operations to improve code organization and maintainability.
+
+### 2. Local Data Persistence
+Room Database provides local storage for supported application data.
+
+### 3. Firebase Integration
+Firebase Authentication handles account-related operations, while Firestore supports synchronization of selected data.
+
+### 4. Reactive UI
+StateFlow and Kotlin Coroutines support observable UI state and asynchronous operations.
+
+### 5. Reusable Compose Components
+Jetpack Compose and Material 3 support reusable UI components, consistent styling, and interactive screen layouts.
+
+### 6. Fitness Progress Visualization
+Circular progress indicators, metric cards, and weekly charts present activity information in an accessible format.
+
+---
+
+## ⚙️ Requirements
+
+- Android Studio Hedgehog or newer.
+- JDK 17.
+- Kotlin 2.0.0.
+- Minimum Android version: Android 8.0 (API 26).
+- Firebase project for authentication and Firestore functionality.
+
+---
+
+## 🚀 How to Build and Run
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/malikawaisabbas7/Fitness-Tracker-App.git
+cd Fitness-Tracker-App
+```
+
+### 2. Configure Firebase
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Register an Android application using the package name `com.fittrack.pro`.
+3. Download your `google-services.json` file.
+4. Place it inside the `app/` directory.
+5. Enable Email/Password authentication.
+6. Configure Cloud Firestore and its security rules.
+
+**Important:** Do not use open test-mode Firestore rules for a production deployment.
+
+### 3. Configure Poppins Fonts
+
+If the font files are not already included, download Poppins from [Google Fonts](https://fonts.google.com/specimen/Poppins).
+
+Add the required font files to:
+
+```text
+app/src/main/res/font/
+```
+
+Expected filenames:
+
+```text
+poppins_regular.ttf
+poppins_medium.ttf
+poppins_semibold.ttf
+poppins_bold.ttf
+```
+
+### 4. Open and Run
+
+1. Open the project in Android Studio.
+2. Allow Gradle synchronization to complete.
+3. Connect an Android device or start an emulator.
+4. Run the application.
+
+To build a debug APK on Windows:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+On macOS or Linux:
+
+```bash
+./gradlew assembleDebug
 ```
 
 ---
 
-## 📋 All Requirements — Completed ✅
+## 📌 Implementation Scope
 
-| Requirement | Status |
-|-------------|--------|
-| Splash screen with animated logo and slogan | ✅ |
-| Firebase Email/Password Authentication | ✅ |
-| User Registration with name and email | ✅ |
-| Login with validation and error messages | ✅ |
-| Forgot Password via email | ✅ |
-| Bottom Navigation Bar (4 tabs) | ✅ |
-| Dashboard with greeting and user name | ✅ |
-| Circular step progress ring | ✅ |
-| Gradient metric cards (Steps, Calories, Workout, Water) | ✅ |
-| Recent activities on dashboard | ✅ |
-| Motivational quote | ✅ |
-| FAB to log activity quickly | ✅ |
-| Activity logging with 8 exercise types | ✅ |
-| Swipe to delete workouts | ✅ |
-| Search workouts instantly | ✅ |
-| Progress analytics screen | ✅ |
-| Weekly steps bar chart | ✅ |
-| Weekly calorie progress bar | ✅ |
-| Achievements with 8 badges | ✅ |
-| Water Tracker with animated ring | ✅ |
-| BMI Calculator with category colors | ✅ |
-| Profile screen with stats | ✅ |
-| Edit Profile (name, height, weight, age, gender, goal) | ✅ |
-| Settings (dark mode, notifications, units) | ✅ |
-| Room Database for offline storage | ✅ |
-| Firebase Firestore cloud sync | ✅ |
-| MVVM Architecture | ✅ |
-| ViewModel + StateFlow | ✅ |
-| Repository Pattern | ✅ |
-| Kotlin Coroutines | ✅ |
-| Material Design 3 | ✅ |
-| Poppins Typography | ✅ |
-| Dark Mode support | ✅ |
-| Smooth navigation animations | ✅ |
+The project documents the following functionality and integrations:
+
+| Area | Documented functionality |
+|---|---|
+| Authentication | Firebase email/password authentication |
+| Workout management | Create, search, and delete workout records |
+| Dashboard | Activity metrics and progress indicators |
+| Water tracking | Daily water intake recording |
+| BMI | Height and weight-based calculation |
+| Analytics | Workout statistics and weekly charts |
+| Achievements | Fitness achievement badges |
+| Local storage | Room Database |
+| Cloud services | Firebase Authentication and Firestore |
+| Preferences | DataStore-based settings |
+| Animations | Compose animations; Lottie assets may require additional configuration |
+
+Verify each feature against the current implementation before describing it as fully tested or production-ready.
 
 ---
 
-## 🎓 Internship Details
+## 🎓 Internship Project
 
-| Detail | Info |
-|--------|------|
-| **Organization** | CodeAlpha |
-| **Internship Domain** | Android App Development |
-| **Task** | Build a Professional Fitness Tracker App |
-| **Duration** | July 2025 |
+| Detail | Information |
+|---|---|
+| Organization | CodeAlpha |
+| Domain | Android App Development |
+| Project | Fitness Tracker App |
+| Duration | July 2025 |
 
 ---
 
 ## 👨‍💻 Developer
 
-** Awais Abbas **
-- 🌐 GitHub:  https://github.com/malikawaisabbas7
-  
-  
-- 💼 LinkedIn:  linkedin.com/in/awaisabbas7
----
+**Awais Abbas**  
+Android Developer | Kotlin
 
-## 📄 License
-
-This project is built for educational and portfolio purposes.
+- GitHub: [malikawaisabbas7](https://github.com/malikawaisabbas7)
+- LinkedIn: [Awais Abbas](https://www.linkedin.com/in/awaisabbas7/)
+- Portfolio: [awaisabbas.vercel.app](https://awaisabbas.vercel.app/)
 
 ---
 
-<div align="center">
-  <strong>⭐ If you found this project helpful, please give it a star!</strong>
-  <br><br>
-  Built with ❤️ using Jetpack Compose + Firebase
-</div>
+## 🤝 Need a Custom Android App Built?
+
+Looking for a native Android application with a modern interface, structured architecture, and reliable functionality?
+
+Feel free to connect with me to discuss your Android development project.
+
+---
+
+**Built with ❤️ during the CodeAlpha Android Development Internship.**
